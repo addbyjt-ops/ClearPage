@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root { color-scheme: light dark; --accent: #1f8f5f; }
+    body { font: 13px -apple-system, system-ui, sans-serif; margin: 0; padding: 14px 16px; width: 240px; }
+    h1 { font-size: 15px; margin: 0 0 2px; }
+    .site { color: GrayText; margin-bottom: 12px; word-break: break-all; }
+    .status { font-weight: 600; margin-bottom: 10px; }
+    .status.on { color: var(--accent); }
+    button { width: 100%; padding: 7px; border-radius: 7px; border: 1px solid #8884; background: transparent; font: inherit; cursor: pointer; }
+    button:hover { background: #8882; }
+    p { color: GrayText; font-size: 11px; margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <h1>ClearPage</h1>
+  <div class="site" id="site">…</div>
+  <div class="status" id="status"></div>
+  <button id="toggle" hidden></button>
+  <p>Changes apply after you reload the page.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

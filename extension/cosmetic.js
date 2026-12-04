@@ -1,0 +1,40 @@
+// Element hiding: removes the empty boxes and banners that ads leave behind.
+(() => {
+  const data = globalThis.__CLEARPAGE_COSMETIC__;
+  if (!data) return;
+  const host = location.hostname.toLowerCase();
+
+  // host itself plus each parent domain: a.b.example.com -> b.example.com -> example.com
+  const parents = [];
+  for (let h = host; h.includes('.'); h = h.slice(h.indexOf('.') + 1)) parents.push(h);
+  const onSite = (domains) => domains.some((d) => parents.includes(d));
+
+  const apply = () => {
+    const unhide = new Set(parents.flatMap((d) => data.specificUnhide[d] || []));
+    const selectors = [];
+
+    if (!onSite(data.generichideSites)) {
+      for (const s of data.genericSelectors) if (!unhide.has(s)) selectors.push(s);
+      for (const [s, except] of Object.entries(data.genericConditional)) {
+        if (!unhide.has(s) && !onSite(except)) selectors.push(s);
+      }
+    }
+    for (const d of parents) for (const s of data.specificHide[d] || []) if (!unhide.has(s)) selectors.push(s);
+    if (!selectors.length) return;
+
+    const style = document.createElement('style');
+    style.id = 'clearpage-cosmetic';
+    // One rule per selector: a selector Safari can't parse only drops itself, not the rest.
+    style.textContent = selectors.map((s) => `${s}{display:none!important}`).join('\n');
+    (document.head || document.documentElement).appendChild(style);
+  };
+
+  // Respect "Pause on this site" from the popup.
+  try {
+    chrome.storage.local.get('pausedSites', ({ pausedSites = [] }) => {
+      if (!onSite(pausedSites)) apply();
+    });
+  } catch {
+    apply();
+  }
+})();
