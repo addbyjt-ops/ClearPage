@@ -1,13 +1,14 @@
 {
   "name": "clearpage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Open-source ad and tracker blocker for Safari",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "build:filters": "node scripts/build-filters.mjs",
-    "update:filters": "node scripts/build-filters.mjs --download",
+    "build:filters": "node scripts/build-filters.mjs && node scripts/check-rules.mjs",
+    "update:filters": "node scripts/build-filters.mjs --download && node scripts/check-rules.mjs",
+    "test": "node scripts/check-rules.mjs",
     "build:icons": "node scripts/make-icons.mjs"
   }
 }

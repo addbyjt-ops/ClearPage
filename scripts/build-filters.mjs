@@ -27,6 +27,9 @@ const TYPE_MAP = {
   font: 'font', websocket: 'websocket', ping: 'ping', other: 'other',
   document: 'main_frame',
 };
+// Everything except main_frame (the page you navigate to).
+const SUBRESOURCE_TYPES = ['sub_frame', 'stylesheet', 'script', 'image', 'font', 'object',
+  'xmlhttprequest', 'ping', 'media', 'websocket', 'other'];
 // Options we cannot express in declarativeNetRequest -> skip the whole filter.
 const UNSUPPORTED = new Set([
   'popup', 'csp', 'rewrite', 'redirect', 'redirect-rule', 'removeparam', 'header',
@@ -100,9 +103,16 @@ function parseNetwork(line, stats) {
     pattern = '';
   }
   if (!isAscii(pattern)) { stats.unsupported++; return null; }
+  // A "|" inside a pattern (not an anchor) can be read as regex "or" and match every URL.
+  if (pattern.replace(/^\|\|?/, '').replace(/\|$/, '').includes('|')) { stats.unsupported++; return null; }
   if (pattern) condition.urlFilter = pattern;
-  if (types.length) condition.resourceTypes = [...new Set(types)];
-  if (excludedTypes.length) condition.excludedResourceTypes = [...new Set(excludedTypes)];
+
+  // Always spell out resource types. Never let a rule touch the page itself (main_frame)
+  // unless the filter says $document — Safari may not apply Chrome's default.
+  const excluded = new Set(excludedTypes);
+  const base = types.length ? types : SUBRESOURCE_TYPES;
+  condition.resourceTypes = [...new Set(base)].filter((t) => !excluded.has(t));
+  if (!condition.resourceTypes.length) { stats.unsupported++; return null; }
 
   if (docAllow) {
     condition.resourceTypes = ['main_frame', 'sub_frame'];

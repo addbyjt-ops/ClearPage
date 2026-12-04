@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ClearPage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open-source ad and tracker blocker for Safari, including YouTube video ads.",
   "icons": {
     "48": "icons/icon-48.png",
@@ -47,8 +47,12 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["youtube-main.js"],
-      "matches": ["*://*.youtube.com/*"]
+      "resources": [
+        "youtube-main.js"
+      ],
+      "matches": [
+        "*://*.youtube.com/*"
+      ]
     }
   ],
   "declarative_net_request": {
