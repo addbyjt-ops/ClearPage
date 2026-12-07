@@ -73,10 +73,19 @@ const FRAME = (name) => ({
 });
 // [frame, how long to hold it in ms]
 const LOOK_AROUND = [
-  ['look-left', 260], ['center', 120], ['look-right-soft', 110], ['look-right', 300],
-  ['look-right-soft', 110], ['center', 220], ['closed', 110], ['center', 0],
+  ['look-left', 450], ['center', 160], ['look-right-soft', 140], ['look-right', 450],
+  ['look-right-soft', 140], ['center', 300], ['closed', 160], ['center', 0],
 ];
-const BLINK = [['closed', 120], ['center', 110], ['closed', 110], ['center', 0]];
+const BLINK = [['closed', 170], ['center', 150], ['closed', 170], ['center', 0]];
+
+// Safari never settles the promise from action.setIcon, so awaiting it froze the
+// animation on its first frame. Fire the change and move on.
+function setFrame(name) {
+  try {
+    const p = chrome.action.setIcon({ path: FRAME(name) });
+    p?.catch?.(() => {});
+  } catch {}
+}
 
 let animating = false;
 let lastPlayed = 0;
@@ -86,11 +95,11 @@ async function play(sequence, minGapMs = 1500) {
   animating = true;
   try {
     for (const [name, hold] of sequence) {
-      await chrome.action.setIcon({ path: FRAME(name) });
+      setFrame(name);
       if (hold) await new Promise((r) => setTimeout(r, hold));
     }
   } catch {
-    try { await chrome.action.setIcon({ path: FRAME('center') }); } catch {}
+    setFrame('center');
   } finally {
     animating = false;
     lastPlayed = Date.now();
