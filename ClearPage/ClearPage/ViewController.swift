@@ -2,7 +2,6 @@
 //  ViewController.swift
 //  ClearPage
 //
-//  Created by Jabirthameem on 04/12/26.
 //
 
 import Cocoa

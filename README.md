@@ -20,7 +20,15 @@ npm run build:filters          # regenerate rules from filters/*.txt
 open ClearPage/ClearPage.xcodeproj
 ```
 
-In Xcode, press **⌘R**. Then in Safari:
+**Signed install (recommended).** If Xcode is signed in with your Apple ID, this builds ClearPage with your Apple Development certificate and installs it to `/Applications`. Safari then lists it under **Settings → Extensions** with no "Allow Unsigned Extensions" step, and it stays enabled across restarts:
+
+```bash
+./scripts/install-local.sh
+```
+
+Tick **ClearPage** in Safari's Extensions settings and choose **Always Allow on Every Website**.
+
+**Unsigned.** In Xcode, press **⌘R**. Then in Safari:
 
 1. **Settings → Advanced** → tick **Show features for web developers**.
 2. **Develop** menu → **Allow Unsigned Extensions** (needed again after each Safari restart while unsigned).

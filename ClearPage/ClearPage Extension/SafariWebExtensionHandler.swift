@@ -2,7 +2,6 @@
 //  SafariWebExtensionHandler.swift
 //  ClearPage Extension
 //
-//  Created by Jabirthameem on 04/12/26.
 //
 
 import SafariServices

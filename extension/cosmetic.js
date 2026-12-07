@@ -3,6 +3,14 @@
   const data = globalThis.__CLEARPAGE_COSMETIC__;
   if (!data) return;
   const host = location.hostname.toLowerCase();
+  let activeCount = 0;
+
+  // Answer the popup's status check (top frame only).
+  if (window === window.top) {
+    chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+      if (msg?.type === 'clearpage-status') reply({ hidden: activeCount });
+    });
+  }
 
   // host itself plus each parent domain: a.b.example.com -> b.example.com -> example.com
   const parents = [];
@@ -20,6 +28,8 @@
       }
     }
     for (const d of parents) for (const s of data.specificHide[d] || []) if (!unhide.has(s)) selectors.push(s);
+    activeCount = selectors.length;
+    if (window === window.top) document.documentElement.dataset.clearpageHidden = String(activeCount);
     if (!selectors.length) return;
 
     const style = document.createElement('style');

@@ -71,6 +71,7 @@
             { "path": "../../extension/icons", "target-membership": [ "ClearPage Extension/resources" ] },
             { "path": "../../extension/manifest.json", "target-membership": [ "ClearPage Extension/resources" ] },
             { "path": "../../extension/rules", "target-membership": [ "ClearPage Extension/resources" ] },
+            { "path": "../../extension/debug-badge.js", "target-membership": [ "ClearPage Extension/resources" ] },
             { "path": "../../extension/youtube-main.js", "target-membership": [ "ClearPage Extension/resources" ] },
             { "path": "../../extension/youtube-loader.js", "target-membership": [ "ClearPage Extension/resources" ] },
           ],
@@ -82,15 +83,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/ClearPage.app", "id": "65CFF36930C3132B00A9BE2F", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/ClearPage Extension.appex", "id": "65CFF38430C3132C00A9BE2F", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "ClearPage/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/ClearPage.app", "id": "6551C5E830C68DFA00D6C0A5", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/ClearPage Extension.appex", "id": "6551C60330C68DFA00D6C0A5", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "ClearPage/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
       "name": "ClearPage",
-      "id": "65CFF36830C3132B00A9BE2F",
+      "id": "6551C5E730C68DFA00D6C0A5",
       "product": "Products/ClearPage.app",
       "product-type": "application",
       "dependencies": [
@@ -146,7 +147,7 @@
       },
     }, {
       "name": "ClearPage Extension",
-      "id": "65CFF38330C3132C00A9BE2F",
+      "id": "6551C60230C68DFA00D6C0A5",
       "product": "Products/ClearPage Extension.appex",
       "product-type": "app-extension",
       "build-phases": [
