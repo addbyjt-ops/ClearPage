@@ -23,7 +23,8 @@ RES="$APP/Contents/PlugIns/ClearPage Extension.appex/Contents/Resources"
 node -e '
 const fs=require("fs"),path=require("path");const res=process.argv[1];
 const m=JSON.parse(fs.readFileSync(path.join(res,"manifest.json")));
-const files=new Set([m.background?.service_worker,m.action?.default_popup,...Object.values(m.icons||{}),
+const files=new Set([m.background?.service_worker,m.action?.default_popup,...Object.values(m.icons||{}),...Object.values(m.action?.default_icon||{}),
+  ...["center","look-left","look-right-soft","look-right","closed"].flatMap(n=>[32,48,96].map(z=>`icons/frames/${n}-${z}.png`)),
   ...(m.content_scripts||[]).flatMap(c=>[...(c.js||[]),...(c.css||[])]),
   ...(m.web_accessible_resources||[]).flatMap(w=>w.resources),
   ...(m.declarative_net_request?.rule_resources||[]).map(r=>r.path),"popup.js","cosmetic-data.js"].filter(Boolean));

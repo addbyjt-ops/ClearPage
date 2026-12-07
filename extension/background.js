@@ -60,3 +60,51 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   })();
   return true; // async reply
 });
+
+// ---- Toolbar icon animation -------------------------------------------------
+// The character glances around and blinks when a page finishes loading, when you
+// switch tabs, and about once a minute. It plays in short bursts so the
+// background worker can go back to sleep in between.
+
+const FRAME = (name) => ({
+  32: `icons/frames/${name}-32.png`,
+  48: `icons/frames/${name}-48.png`,
+  96: `icons/frames/${name}-96.png`,
+});
+// [frame, how long to hold it in ms]
+const LOOK_AROUND = [
+  ['look-left', 260], ['center', 120], ['look-right-soft', 110], ['look-right', 300],
+  ['look-right-soft', 110], ['center', 220], ['closed', 110], ['center', 0],
+];
+const BLINK = [['closed', 120], ['center', 110], ['closed', 110], ['center', 0]];
+
+let animating = false;
+let lastPlayed = 0;
+
+async function play(sequence, minGapMs = 1500) {
+  if (animating || Date.now() - lastPlayed < minGapMs) return;
+  animating = true;
+  try {
+    for (const [name, hold] of sequence) {
+      await chrome.action.setIcon({ path: FRAME(name) });
+      if (hold) await new Promise((r) => setTimeout(r, hold));
+    }
+  } catch {
+    try { await chrome.action.setIcon({ path: FRAME('center') }); } catch {}
+  } finally {
+    animating = false;
+    lastPlayed = Date.now();
+  }
+}
+
+chrome.tabs.onUpdated.addListener((_id, info, tab) => {
+  if (info.status === 'complete' && tab.active) play(LOOK_AROUND);
+});
+chrome.tabs.onActivated.addListener(() => play(BLINK));
+chrome.runtime.onInstalled.addListener(() => play(LOOK_AROUND, 0));
+chrome.runtime.onStartup?.addListener(() => play(LOOK_AROUND, 0));
+
+try {
+  chrome.alarms.create('clearpage-blink', { periodInMinutes: 1 });
+  chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'clearpage-blink') play(BLINK, 0); });
+} catch {}

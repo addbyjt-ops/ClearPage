@@ -83,15 +83,15 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/ClearPage.app", "id": "6551C5E830C68DFA00D6C0A5", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/ClearPage Extension.appex", "id": "6551C60330C68DFA00D6C0A5", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "ClearPage/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/ClearPage.app", "id": "659F247730C693A600B58FD0", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/ClearPage Extension.appex", "id": "659F249230C693A700B58FD0", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "ClearPage/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
   "targets": [
     {
       "name": "ClearPage",
-      "id": "6551C5E730C68DFA00D6C0A5",
+      "id": "659F247630C693A600B58FD0",
       "product": "Products/ClearPage.app",
       "product-type": "application",
       "dependencies": [
@@ -147,7 +147,7 @@
       },
     }, {
       "name": "ClearPage Extension",
-      "id": "6551C60230C68DFA00D6C0A5",
+      "id": "659F249130C693A700B58FD0",
       "product": "Products/ClearPage Extension.appex",
       "product-type": "app-extension",
       "build-phases": [
