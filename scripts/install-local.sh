@@ -27,7 +27,7 @@ const files=new Set([m.background?.service_worker,m.action?.default_popup,...Obj
   ...["center","look-left","look-right-soft","look-right","closed"].flatMap(n=>[32,48,96].map(z=>`icons/frames/${n}-${z}.png`)),
   ...(m.content_scripts||[]).flatMap(c=>[...(c.js||[]),...(c.css||[])]),
   ...(m.web_accessible_resources||[]).flatMap(w=>w.resources),
-  ...(m.declarative_net_request?.rule_resources||[]).map(r=>r.path),"popup.js","cosmetic-data.js"].filter(Boolean));
+  ...(m.declarative_net_request?.rule_resources||[]).map(r=>r.path),"popup.js","cosmetic-data.js","popup-data.js","scriptlet-data.js","page-guard.js"].filter(Boolean));
 const missing=[...files].filter(f=>!fs.existsSync(path.join(res,f)));
 if(missing.length){console.error("MISSING from built extension: "+missing.join(", ")+"\nRe-run safari-web-extension-converter so Xcode bundles new files.");process.exit(1)}
 console.log("bundle OK: "+files.size+" files, version "+m.version);' "$RES"

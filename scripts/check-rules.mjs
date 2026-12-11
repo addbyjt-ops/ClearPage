@@ -11,6 +11,14 @@ const SITES = [
   'https://en.wikipedia.org/wiki/Main_Page', 'https://github.com/', 'https://www.bbc.com/news',
   'https://www.amazon.com/', 'https://www.reddit.com/', 'https://www.icloud.com/',
   'https://news.ycombinator.com/', 'https://www.nytimes.com/', 'https://mail.google.com/mail/u/0/',
+  'https://www.facebook.com/', 'https://x.com/home', 'https://www.instagram.com/', 'https://www.linkedin.com/feed/',
+  'https://www.netflix.com/browse', 'https://www.paypal.com/signin', 'https://www.microsoft.com/', 'https://web.whatsapp.com/',
+  'https://www.bing.com/search?q=a', 'https://www.yahoo.com/', 'https://www.ebay.com/', 'https://www.twitch.tv/',
+  'https://www.tiktok.com/', 'https://open.spotify.com/', 'https://accounts.google.com/signin', 'https://appleid.apple.com/',
+  'https://www.aliexpress.com/', 'https://www.booking.com/', 'https://discord.com/app', 'https://t.me/s/x',
+  'https://docs.google.com/document/d/1', 'https://drive.google.com/drive/my-drive', 'https://chatgpt.com/', 'https://claude.ai/',
+  'https://www.flipkart.com/', 'https://www.amazon.in/', 'https://ipllogistics.info/admin', 'https://app.netlify.com/',
+  'https://supabase.com/dashboard', 'https://stackoverflow.com/questions', 'https://www.dropbox.com/home', 'https://zoom.us/j/1',
 ];
 
 const toRegex = (f) => {
@@ -32,11 +40,12 @@ for (const file of readdirSync(RULES_DIR)) {
     const c = r.condition;
     if (r.action.type !== 'block') continue;
     if (!c.resourceTypes) problems.push(`${file}#${r.id}: no resourceTypes`);
-    if (!c.urlFilter && !c.initiatorDomains) problems.push(`${file}#${r.id}: matches every URL`);
+    if (!c.urlFilter && !c.initiatorDomains && !c.requestDomains) problems.push(`${file}#${r.id}: matches every URL`);
     if (!c.resourceTypes?.includes('main_frame')) continue;
     for (const url of SITES) {
       const host = new URL(url).hostname;
       if (c.initiatorDomains && !c.initiatorDomains.some((d) => host === d || host.endsWith('.' + d))) continue;
+      if (c.requestDomains && !c.requestDomains.some((d) => host === d || host.endsWith('.' + d))) continue;
       if (c.urlFilter && !toRegex(c.urlFilter).test(url)) continue;
       problems.push(`${file}#${r.id}: blocks page ${url} (${c.urlFilter})`);
     }

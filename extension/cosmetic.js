@@ -15,6 +15,11 @@
   // host itself plus each parent domain: a.b.example.com -> b.example.com -> example.com
   const parents = [];
   for (let h = host; h.includes('.'); h = h.slice(h.indexOf('.') + 1)) parents.push(h);
+  // "name.*" entries (uBlock Origin lists) match the name under any ending: .com, .to, .co.uk ...
+  const labels = host.split('.');
+  for (let i = 0; i < labels.length - 1; i++) {
+    for (let cut = 1; cut <= 2 && labels.length - cut > i; cut++) parents.push(labels.slice(i, labels.length - cut).join('.') + '.*');
+  }
   const onSite = (domains) => domains.some((d) => parents.includes(d));
 
   const apply = () => {

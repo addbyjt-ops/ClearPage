@@ -22,6 +22,7 @@
       const lines = [
         `ClearPage ${bg?.version ?? '?'} | rules ${bg ? `${bg.enabled}/${bg.declared}` : 'no reply'} | hide ${d.clearpageHidden ?? 'off'}`,
       ];
+      lines.push(`guard ${d.clearpageGuard ?? 'NO'} | strict ${d.clearpageStrict ?? 0} | stopped ${d.clearpagePopups || 0} | register: ${bg?.guardRegistration ?? '?'}`);
       if (/(^|\.)youtube\.com$/.test(location.hostname)) {
         lines.push(`yt page-script: ${d.clearpageYt === '1' ? `yes (${d.clearpageVia || '?'})` : 'NO'} | register: ${bg?.ytRegistration ?? '?'}`);
         lines.push(`pruned ${d.clearpagePruned || 0} | ad now ${d.clearpageAd ?? '?'} | skips ${d.clearpageSkips || 0} | restarts ${d.clearpageReloads || 0}`);

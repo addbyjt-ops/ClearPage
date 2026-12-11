@@ -38,6 +38,13 @@
     (document.head || root).prepend(s);
   };
 
-  // Give the registered script a moment; it normally runs before this one.
-  queueMicrotask(() => { if (injected()) root.dataset.clearpageVia = 'registered'; else inject(); });
+  // The registered script normally runs before this one. If it didn't (first page
+  // after launch), ask the background worker to put it into this page, and also
+  // try the direct injection.
+  queueMicrotask(() => {
+    if (injected()) { root.dataset.clearpageVia = 'registered'; return; }
+    try { chrome.runtime.sendMessage({ type: 'clearpage-ensure-yt' }).catch?.(() => {}); } catch {}
+    setTimeout(() => { if (injected()) root.dataset.clearpageVia ||= 'late'; }, 1500);
+    inject();
+  });
 })();
